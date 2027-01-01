@@ -15,6 +15,7 @@ import {
   renderScalarImports,
 } from "./generator/scalars.ts";
 import { schemaToCli } from "./cli.ts";
+import { writeFileWithDirs } from "./writeFile.ts";
 
 const configPath = path.resolve("./enodia.config.ts");
 
@@ -167,13 +168,13 @@ if (
   !config.schema.useLocalFile
 ) {
   console.log("- Saving schema to a local file");
-  await writeFile(config.schema.saveToFile, print(schema), "utf-8");
+  await writeFileWithDirs(config.schema.saveToFile, print(schema), "utf-8");
   console.log("✓ Saved schema to", resolve(config.schema.saveToFile));
 }
 
 if (config.client) {
   console.log("- Writing client");
-  await writeFile(
+  await writeFileWithDirs(
     config.client.path,
     schemaToWeb(schema, {
       scalarTypes,
@@ -191,7 +192,7 @@ if (config.client) {
 
 if (config.server) {
   console.log("- Writing server");
-  await writeFile(
+  await writeFileWithDirs(
     config.server.path,
     schemaToServer(schema, {
       scalarTypes,
@@ -208,7 +209,7 @@ if (config.server) {
 
 if (config.cli) {
   console.log("- Writing cli");
-  await writeFile(
+  await writeFileWithDirs(
     config.cli.path,
     schemaToCli(schema, {
       scalarTypes,
